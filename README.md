@@ -1,29 +1,46 @@
-# StudyBot website
+# StudyBot — website
 
-Site estático para GitHub Pages, feito com HTML, CSS e JavaScript.
+Website estático do StudyBot, feito com HTML, CSS e JavaScript. Não precisa de Java nem de instalação de dependências.
 
-## Ver localmente
+## Ficheiros
 
-Abre `index.html` num navegador. Não precisas de instalar Java nem um servidor para ver a página.
+- `index.html` — conteúdo e estrutura da página.
+- `style.css` — identidade visual, layout e responsividade.
+- `script.js` — menu mobile, copiar comandos e ligação opcional ao painel live.
+
+## Testar no computador
+
+1. Extrai a pasta do ZIP.
+2. Abre `index.html` no Chrome, Edge ou Firefox.
+3. Para editar, abre a pasta num editor de código, por exemplo VS Code.
 
 ## Publicar no GitHub Pages
 
-Substitui os ficheiros do repositório `polar079/studybot-site` por `index.html`, `style.css` e `script.js`. Mantém estes três ficheiros na raiz do repositório. Depois confirma que o GitHub Pages está configurado para publicar a partir da branch usada pelo projeto e da pasta `/ (root)`.
+1. Abre o repositório `polar079/studybot-site` no GitHub.
+2. Entra em `Add file` → `Upload files`.
+3. Envia os três ficheiros (`index.html`, `style.css`, `script.js`) para a raiz do repositório, substituindo os antigos.
+4. Carrega em `Commit changes`.
+5. Em `Settings` → `Pages`, confirma que está a publicar a branch principal a partir de `/(root)`.
+6. Aguarda a publicação e abre `https://polar079.github.io/studybot-site/`. Se o browser mostrar a versão antiga, faz uma atualização forçada com `Ctrl + F5`.
 
-## Sobre o painel AO VIVO
+## Painel ao vivo
 
-A animação do título funciona diretamente no browser. Os números do painel não são inventados: ficam como `—` até existir uma API pública com dados reais do bot.
+A interface está pronta para apresentar dados reais, mas os números ficam como `—` até existir um endpoint público de API. O website é estático e não consegue ler diretamente o estado privado do bot Discord.
 
-O JavaScript está preparado para consultar um endpoint JSON. Para o ativar, define `window.STUDYBOT_STATUS_URL` antes de carregar `script.js`. O endpoint deverá responder, por exemplo:
+Quando a API estiver criada, define `window.STUDYBOT_STATUS_URL` antes de carregar `script.js`. O endpoint deve responder com JSON neste formato:
 
 ```json
 {
   "bot_online": true,
-  "active_study_sessions": 0,
-  "sessions_today": 0,
-  "servers": 1,
+  "active_study_sessions": 2,
+  "sessions_today": 14,
+  "servers": 5,
   "updated_at": "2026-11-28T20:00:00Z"
 }
 ```
 
-`active_study_sessions` e `sessions_today` só devem ser preenchidos quando o bot estiver realmente a registar sessões de estudo. Nunca coloques o token do Discord no frontend ou num repositório público.
+Não coloques o token do Discord no código do website nem num repositório público.
+
+## Convite do bot
+
+Os botões usam o ID de aplicação fornecido: `1573718790154494053`.
