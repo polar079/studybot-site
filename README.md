@@ -1,23 +1,29 @@
 # StudyBot website
 
-A responsive static website built with plain HTML, CSS and JavaScript. It can be hosted on GitHub Pages.
+Site estático para GitHub Pages, feito com HTML, CSS e JavaScript.
 
-## Before publishing
+## Ver localmente
 
-1. Open `index.html` and check the page text, commands and links.
-2. The two Discord invitation buttons are already configured with the StudyBot application ID.
-3. Update any descriptions or commands if the bot changes.
+Abre `index.html` num navegador. Não precisas de instalar Java nem um servidor para ver a página.
 
-## Preview locally
+## Publicar no GitHub Pages
 
-Double-click `index.html` to open it in your browser. No Java, Node.js or build tools are required.
+Substitui os ficheiros do repositório `polar079/studybot-site` por `index.html`, `style.css` e `script.js`. Mantém estes três ficheiros na raiz do repositório. Depois confirma que o GitHub Pages está configurado para publicar a partir da branch usada pelo projeto e da pasta `/ (root)`.
 
-## Publish with GitHub Pages
+## Sobre o painel AO VIVO
 
-1. Create a GitHub repository, for example `studybot-site`.
-2. Upload `index.html`, `style.css`, `script.js` and this `README.md` to the repository root.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose the `main` branch and `/ (root)`, then save.
+A animação do título funciona diretamente no browser. Os números do painel não são inventados: ficam como `—` até existir uma API pública com dados reais do bot.
 
-GitHub Pages will provide the website URL after deployment finishes.
+O JavaScript está preparado para consultar um endpoint JSON. Para o ativar, define `window.STUDYBOT_STATUS_URL` antes de carregar `script.js`. O endpoint deverá responder, por exemplo:
+
+```json
+{
+  "bot_online": true,
+  "active_study_sessions": 0,
+  "sessions_today": 0,
+  "servers": 1,
+  "updated_at": "2026-11-28T20:00:00Z"
+}
+```
+
+`active_study_sessions` e `sessions_today` só devem ser preenchidos quando o bot estiver realmente a registar sessões de estudo. Nunca coloques o token do Discord no frontend ou num repositório público.
