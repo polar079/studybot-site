@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d13">
-  <meta name="description" content="StudyBot — aparece, foca, repete. O teu companheiro de estudo no Discord.">
-  <title>StudyBot — Aparece. Foca. Repete.</title>
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="StudyBot — o teu companheiro de estudo no Discord. Mantém o foco, cria bons hábitos e celebra cada progresso.">
+  <title>StudyBot — Faz cada sessão contar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,65 +13,120 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="background-pattern" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="StudyBot — início">
-      <span class="brand-icon" aria-hidden="true">📚</span>
-      <span>Study<span class="brand-accent">Bot</span></span>
+      <span class="brand-mark" aria-hidden="true">📚</span>
+      <span>Study<span>Bot</span></span>
     </a>
+
     <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
+
     <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="#live">Ao vivo</a>
       <a href="#funcionalidades">Funcionalidades</a>
       <a href="#comandos">Comandos</a>
       <a href="#sobre">Sobre</a>
-      <a class="nav-cta" href="https://discord.com/oauth2/authorize?client_id=1573718790154494053&amp;permissions=0&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Adicionar ao Discord <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="https://discord.com/oauth2/authorize?client_id=1573718790154494053&amp;permissions=0&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Adicionar StudyBot <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main>
-    <section class="hero section-wrap" id="inicio">
-      <div class="hero-copy">
-        <div class="hero-kicker"><span class="kicker-line"></span> APARECE. FOCA. REPETE.</div>
-        <div class="hero-overline"><span class="sparkle">✦</span> O teu companheiro de estudo no Discord</div>
-        <h1>Evolui enquanto<br><span class="rotating-word" id="rotating-word">Focas</span><span class="typing-caret" aria-hidden="true"></span></h1>
-        <p class="hero-description">O teu servidor cresce quando estudar se torna um hábito. O StudyBot ajuda-te a manter o foco, aprender melhor e celebrar cada progresso.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://discord.com/oauth2/authorize?client_id=1573718790154494053&amp;permissions=0&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">＋</span> Adicionar ao Discord</a>
-          <a class="button button-secondary" href="#comandos"><span aria-hidden="true">▢</span> Ver comandos</a>
+    <!-- LIVE STATUS: esta secção fica primeiro, acima da apresentação principal. -->
+    <section class="live-section section-wrap" id="live" aria-labelledby="live-title">
+      <div class="live-heading">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> STUDYBOT / LIVE CENTER</span>
+          <h2 id="live-title">O StudyBot, <span>num relance.</span></h2>
+          <p>Consulta o estado e a atividade do bot num só lugar.</p>
         </div>
-        <a class="scroll-cue" href="#funcionalidades">DESCOBRE O STUDYBOT <span aria-hidden="true">↓</span></a>
+        <div class="connection-status" id="connection-status" data-state="waiting">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-label">À espera de ligação</span>
+        </div>
       </div>
 
-      <aside class="live-card" aria-label="Painel de atividade do StudyBot">
-        <div class="live-card-top">
-          <div>
-            <span class="live-label"><i class="live-dot" id="live-dot"></i><span id="live-label-text">PAINEL AO VIVO</span></span>
-            <p class="live-caption">Um espaço de estudo que cresce contigo.</p>
+      <div class="live-dashboard">
+        <div class="dashboard-intro">
+          <div class="dashboard-brand">
+            <span class="dashboard-logo" aria-hidden="true">📚</span>
+            <div><strong>StudyBot</strong><small>PAINEL DE ATIVIDADE</small></div>
           </div>
-          <span class="live-chip" id="connection-chip">A LIGAR</span>
+          <span class="dashboard-badge"><span class="tiny-dot"></span><span id="bot-state-label">A LIGAR</span></span>
         </div>
-        <div class="live-main-stat">
-          <div class="stat-label"><span class="signal-icon">◉</span> sessões de estudo ativas</div>
-          <div class="stat-number" id="active-sessions">—</div>
-          <div class="stat-footnote" id="live-footnote">Os dados reais aparecem quando ligarmos o bot ao site.</div>
-        </div>
-        <div class="live-divider"></div>
-        <div class="live-mini-stats">
-          <div class="mini-stat">
-            <span class="mini-stat-icon gold">✦</span>
+        <div class="dashboard-stats">
+          <article class="dashboard-stat dashboard-stat-primary">
+            <span class="stat-caption">Sessões de estudo ativas</span>
+            <strong id="active-sessions">—</strong>
+            <small id="active-sessions-note">Dados disponíveis após ligar a API</small>
+          </article>
+          <article class="dashboard-stat">
+            <span class="stat-caption">Sessões hoje</span>
             <strong id="sessions-today">—</strong>
-            <small>sessões hoje</small>
-          </div>
-          <div class="mini-stat">
-            <span class="mini-stat-icon blue">♧</span>
+            <small>Hoje</small>
+          </article>
+          <article class="dashboard-stat">
+            <span class="stat-caption">Servidores</span>
             <strong id="server-count">—</strong>
-            <small>servidores</small>
-          </div>
+            <small>Onde o StudyBot está</small>
+          </article>
         </div>
-        <div class="live-card-bottom"><span class="pulse-ring"></span><span id="updated-label">À espera de ligação ao StudyBot</span><span class="live-lock" aria-hidden="true">⌁</span></div>
-      </aside>
+        <div class="dashboard-footer">
+          <span class="pulse-line" aria-hidden="true"></span>
+          <span id="updated-label">O painel está preparado para receber dados reais.</span>
+          <span class="dashboard-footer-note">ATUALIZAÇÃO AUTOMÁTICA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO: a secção pedida, colocada imediatamente abaixo do painel live. -->
+    <section class="hero-section section-wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-dot"></span> O TEU COMPANHEIRO DE ESTUDO NO DISCORD</div>
+        <h1 id="hero-title">Faz cada sessão<br>de estudo <span>contar.</span></h1>
+        <p class="hero-description">Cria hábitos melhores, mantém o foco e celebra cada pequena vitória. O StudyBot torna o teu servidor Discord num espaço melhor para aprender.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://discord.com/oauth2/authorize?client_id=1573718790154494053&amp;permissions=0&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Adicionar StudyBot <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#comandos">Explorar comandos <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span aria-hidden="true">✦</span> Pequenos passos. Melhores hábitos. Grandes objetivos.</div>
+      </div>
+
+      <div class="hero-visual" aria-label="Pré-visualização ilustrativa de uma sessão de estudo do StudyBot">
+        <div class="floating-tag tag-focus"><span aria-hidden="true">✦</span> Modo de foco</div>
+        <article class="session-card">
+          <div class="session-card-header">
+            <div class="session-brand">
+              <span class="session-logo" aria-hidden="true">📚</span>
+              <div><strong>StudyBot</strong><small>SESSÃO DE ESTUDO</small></div>
+            </div>
+            <span class="session-live"><i></i> DEMO</span>
+          </div>
+
+          <div class="session-card-content">
+            <h2>Um passo de cada vez.</h2>
+            <p>Estás a progredir. Continua assim!</p>
+          </div>
+
+          <div class="focus-progress">
+            <div class="progress-label"><span>Foco de hoje</span><strong>75%</strong></div>
+            <div class="progress-track"><span></span></div>
+          </div>
+
+          <div class="session-metrics">
+            <div><strong>3</strong><small>Sessões</small></div>
+            <div><strong>75</strong><small>Minutos</small></div>
+            <div><strong class="metric-star">✦</strong><small>Bom trabalho</small></div>
+          </div>
+          <p class="session-quote">“O sucesso é a soma de pequenos esforços repetidos.”</p>
+          <span class="demo-disclaimer">PRÉ-VISUALIZAÇÃO · VALORES ILUSTRATIVOS</span>
+        </article>
+        <div class="floating-tag tag-streak"><span aria-hidden="true">🔥</span> Mantém a tua sequência</div>
+      </div>
     </section>
 
     <section class="feature-strip section-wrap" id="funcionalidades" aria-label="Vantagens do StudyBot">
@@ -129,7 +184,11 @@
     </section>
   </main>
 
-  <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#inicio"><span class="brand-icon">📚</span><span>Study<span class="brand-accent">Bot</span></span></a><p>Feito para estudantes, uma sessão de cada vez.</p><span>© <span id="year"></span> StudyBot</span></footer>
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">📚</span><span>Study<span>Bot</span></span></a>
+    <p>Feito para estudantes, uma sessão de cada vez.</p>
+    <span>© <span id="year"></span> StudyBot</span>
+  </footer>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
