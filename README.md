@@ -1,33 +1,43 @@
-# StudyBot — website
+# StudyBot — website com animações
 
-Website estático do StudyBot, feito com HTML, CSS e JavaScript. Não precisa de Java nem de instalação de dependências.
+Site estático do StudyBot feito com HTML, CSS e JavaScript. Não precisa de Java nem de instalar dependências.
 
 ## Ficheiros
 
-- `index.html` — conteúdo e estrutura da página.
-- `style.css` — identidade visual, layout e responsividade.
-- `script.js` — menu mobile, copiar comandos e ligação opcional ao painel live.
+- `index.html` — estrutura e conteúdo da página.
+- `style.css` — layout, cores, animações e responsividade.
+- `script.js` — efeito de escrita, animações ao fazer scroll, menu mobile, copiar comandos e ligação opcional ao painel live.
+- `study-pattern.svg` — padrão discreto de ícones de estudo usado no fundo da apresentação.
 
-## Testar no computador
+## Animações incluídas
 
-1. Extrai a pasta do ZIP.
+- Título com efeito de máquina de escrever: **Foca → Trabalha → Estuda**, com cursor amarelo a piscar.
+- Padrão de estudo discreto no fundo da apresentação.
+- Cartão da sessão e etiquetas flutuantes.
+- Barra de progresso que se preenche quando o cartão aparece.
+- Secções e cartões que entram suavemente ao fazer scroll.
+- Estados de foco/hover em cartões e comandos.
+- Respeito pela preferência `prefers-reduced-motion` do sistema.
+
+## Testar localmente
+
+1. Extrai todos os ficheiros do ZIP para a mesma pasta.
 2. Abre `index.html` no Chrome, Edge ou Firefox.
-3. Para editar, abre a pasta num editor de código, por exemplo VS Code.
+3. Mantém `style.css`, `script.js` e `study-pattern.svg` junto do `index.html`.
 
 ## Publicar no GitHub Pages
 
-1. Abre o repositório `polar079/studybot-site` no GitHub.
-2. Entra em `Add file` → `Upload files`.
-3. Envia os três ficheiros (`index.html`, `style.css`, `script.js`) para a raiz do repositório, substituindo os antigos.
-4. Carrega em `Commit changes`.
-5. Em `Settings` → `Pages`, confirma que está a publicar a branch principal a partir de `/(root)`.
-6. Aguarda a publicação e abre `https://polar079.github.io/studybot-site/`. Se o browser mostrar a versão antiga, faz uma atualização forçada com `Ctrl + F5`.
+1. Abre o repositório `polar079/studybot-site`.
+2. Envia os quatro ficheiros (`index.html`, `style.css`, `script.js`, `study-pattern.svg`) para a raiz do repositório, substituindo os anteriores.
+3. Faz `Commit changes`.
+4. Em `Settings` → `Pages`, confirma que a branch principal está publicada a partir de `/(root)`.
+5. Abre `https://polar079.github.io/studybot-site/`. Se vires a versão antiga, atualiza com `Ctrl + F5`.
 
-## Painel ao vivo
+## Painel Live
 
-A interface está pronta para apresentar dados reais, mas os números ficam como `—` até existir um endpoint público de API. O website é estático e não consegue ler diretamente o estado privado do bot Discord.
+A interface está pronta para receber dados, mas as estatísticas ficam como `—` enquanto não existir um endpoint público. Não coloques o token do Discord no HTML, CSS ou JavaScript público.
 
-Quando a API estiver criada, define `window.STUDYBOT_STATUS_URL` antes de carregar `script.js`. O endpoint deve responder com JSON neste formato:
+A resposta JSON esperada pelo painel é:
 
 ```json
 {
@@ -39,8 +49,6 @@ Quando a API estiver criada, define `window.STUDYBOT_STATUS_URL` antes de carreg
 }
 ```
 
-Não coloques o token do Discord no código do website nem num repositório público.
+## Convite
 
-## Convite do bot
-
-Os botões usam o ID de aplicação fornecido: `1573718790154494053`.
+O botão de convite usa o ID de aplicação fornecido: `1573718790154494053`.
